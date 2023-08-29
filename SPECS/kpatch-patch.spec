@@ -6,7 +6,7 @@
 %define kernel_ver	3.10.0-1160.88.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		1
+%define rpm_rel		2
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -16,6 +16,9 @@ Source100: CVE-2022-3564.patch
 #
 # https://bugzilla.redhat.com/2196588
 Source101: CVE-2023-32233.patch
+#
+# https://bugzilla.redhat.com/2217003
+Source102: CVE-2023-35788.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -150,6 +153,9 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Tue Aug 15 2023 Yannick Cote <ycote@redhat.com> [1-2.el7]
+- kernel: cls_flower: out-of-bounds write in fl_set_geneve_opt() [2217003] {CVE-2023-35788}
+
 * Wed Jul 05 2023 Yannick Cote <ycote@redhat.com> [1-1.el7]
 - kernel: netfilter: use-after-free in nf_tables when processing batch requests can lead to privilege escalation [2196588] {CVE-2023-32233}
 - kernel: use-after-free caused by l2cap_reassemble_sdu() in net/bluetooth/l2cap_core.c [2153001] {CVE-2022-3564}
