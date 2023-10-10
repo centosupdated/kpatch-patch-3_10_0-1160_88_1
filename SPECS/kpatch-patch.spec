@@ -6,7 +6,7 @@
 %define kernel_ver	3.10.0-1160.88.1.el7
 %define kpatch_ver	0.9.2
 %define rpm_ver		1
-%define rpm_rel		2
+%define rpm_rel		3
 
 %if !%{empty_package}
 # Patch sources below. DO NOT REMOVE THIS LINE.
@@ -19,6 +19,15 @@ Source101: CVE-2023-32233.patch
 #
 # https://bugzilla.redhat.com/2217003
 Source102: CVE-2023-35788.patch
+#
+# https://bugzilla.redhat.com/2196588
+Source103: CVE-2023-32233-full.patch
+#
+# https://bugzilla.redhat.com/2221747
+Source104: CVE-2023-35001.patch
+#
+# https://bugzilla.redhat.com/2225510
+Source105: CVE-2023-3609.patch
 # End of patch sources. DO NOT REMOVE THIS LINE.
 %endif
 
@@ -153,6 +162,11 @@ It is only a method to subscribe to the kpatch stream for kernel-%{kernel_ver}.
 %endif
 
 %changelog
+* Mon Sep 25 2023 Yannick Cote <ycote@redhat.com> [1-3.el7]
+- kernel: net/sched: cls_u32 component reference counter leak if tcf_change_indev() fails [2225510] {CVE-2023-3609}
+- kernel: nf_tables: stack-out-of-bounds-read in nft_byteorder_eval() [2221747] {CVE-2023-35001}
+- kernel: netfilter: use-after-free in nf_tables when processing batch requests can lead to privilege escalation [2196588] {CVE-2023-32233}
+
 * Tue Aug 15 2023 Yannick Cote <ycote@redhat.com> [1-2.el7]
 - kernel: cls_flower: out-of-bounds write in fl_set_geneve_opt() [2217003] {CVE-2023-35788}
 
